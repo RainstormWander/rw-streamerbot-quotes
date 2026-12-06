@@ -15,8 +15,8 @@ namespace QuotePageGenerator
         public List<Quote> ReturnListOfQuoteObjects()
         {
             string quotesDocumentTextContent = File.ReadAllText(pathToQuotesDocumentGlobal);
-            List<Quote> quotesDocumentAsListOfQuoteObjects = JsonConvert.DeserializeObject<List<Quote>>(quotesDocumentTextContent);
-            return quotesDocumentAsListOfQuoteObjects;
+            List<Quote> listOfQuoteObjects = JsonConvert.DeserializeObject<List<Quote>>(quotesDocumentTextContent);
+            return listOfQuoteObjects;
         }
     }
 }
