@@ -24,7 +24,7 @@ namespace QuotePageGenerator
                 var formattedQuote = QuoteFormatter.FormatDisplay(quote);
                 // wrap that string in an html list item and append it
                 // use WebUtility.HtmlEncode to escape characters, to quotes with HTML-relevant characters wont break the page or inject HTML
-                stringBuilder.Append($"<li>{WebUtility.HtmlEncode(formattedQuote)}</li>\n");
+                stringBuilder.Append($"<p><li>{WebUtility.HtmlEncode(formattedQuote)}</li></p>\n");
             }
 
             // append some basic html to close list, body, and the entire html doc
