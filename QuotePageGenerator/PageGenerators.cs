@@ -40,7 +40,7 @@ namespace QuotePageGenerator
         {
             var pageBuilder = new PageBuilder();
             // our html value, where we pass in the title, the heading, and the quotes list
-            string allQuotesHtml = pageBuilder.BuildPage("All Quotes", "All Quotes", quotes);
+            string allQuotesHtml = pageBuilder.BuildPage("The Moose Chronicles", "The Moose Chronicles", quotes);
             // path to our index page, i.e. page with all our quotes
             string indexPagePath = Path.Combine(outputDirectory, "index.html");
             // write all text to the path we've just built
