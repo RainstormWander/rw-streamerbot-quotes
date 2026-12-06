@@ -14,7 +14,7 @@ namespace QuotePageGenerator
         {
             // create new mutable stringbuilder variable
             var stringBuilder = new StringBuilder();
-            // append basic head information, along with very static of body
+            // append basic head information, along with very start of body
             stringBuilder.Append("<!DOCTYPE html>\n<html>\n<head>\n  <meta charset=\"utf-8\">\n  <title>All Quotes</title>\n</head>\n<body>\n  <h1>All Quotes</h1>\n<ul>\n");
 
             // iterate over each quote in the quote list
