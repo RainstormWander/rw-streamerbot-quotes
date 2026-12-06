@@ -6,16 +6,15 @@ namespace QuotePageGenerator
 {
     public class QuoteRepository
     {
-        // - - - Global Variables - - - //
-        const string PathToQuotesDocumentGlobal = @"C:\Users\RainstormWander\source\repos\rw-streamerbot-quotes\quotes-custom.json";
 
         // - - - Methods - - - //
 
         // Purpose: retrieve custom-quotes.json content and deserialize into list of Quote objects
         public List<Quote> ReturnListOfQuoteObjects()
         {
-            string quotesDocumentTextContent = File.ReadAllText(pathToQuotesDocumentGlobal);
-            List<Quote> listOfQuoteObjects = JsonConvert.DeserializeObject<List<Quote>>(quotesDocumentTextContent);
+            const string PathToQuotesDocumentGlobal = @"C:\Users\RainstormWander\source\repos\rw-streamerbot-quotes\quotes-custom.json";
+            string quotesDocumentTextContent = File.ReadAllText(PathToQuotesDocumentGlobal);
+            List<Quote> listOfQuoteObjects = JsonConvert.DeserializeObject<List<Quote>>(quotesDocumentTextContent) ?? throw new InvalidOperationException("Quotes file deserialized to null.");
             return listOfQuoteObjects;
         }
     }
