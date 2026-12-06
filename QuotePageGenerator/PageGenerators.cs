@@ -1,23 +1,22 @@
 using System.Text;
 using System.Collections.Generic;
 using System.IO;
+using System.Net; 
 
 namespace QuotePageGenerator
 {
-    public class GeneratorAllQuotes
+    public class PageBuilder
     {
         // - - - Methods - - - //
 
-        // purpose: build one html page that lists every quote, and save that to an output directory
-        // we pass in the list of the quotes, and also the location of the output directory (i.e. where finished page should be written)
-        public void GenerateAllQuotes(List<Quote> quotes, string outputDirectory)
+        public string BuildPage(string title, string heading, IEnumerable<Quote> quotes)
         {
             // create new mutable stringbuilder variable
             var stringBuilder = new StringBuilder();
             // append basic head information, along with very start of body
-            stringBuilder.Append("<!DOCTYPE html>\n<html>\n<head>\n  <meta charset=\"utf-8\">\n  <title>All Quotes</title>\n</head>\n<body>\n  <h1>All Quotes</h1>\n<ul>\n");
+            stringBuilder.Append($"<!DOCTYPE html>\n<html>\n<head>\n  <meta charset=\"utf-8\">\n  <title>{WebUtility.HtmlEncode(title)}</title>\n</head>\n<body>\n  <h1>{WebUtility.HtmlEncode(heading)}</h1>\n<ul>\n");
 
-            // iterate over each quote in the quote list
+            // iterate over each quote in the quote list (as passed in via IEnumerable<Quote> quotes parameter)
             // var will infer the object type, i.e. Quote, when we pass in the List<Quote> parameter
             foreach (var quote in quotes)
             {
@@ -25,17 +24,27 @@ namespace QuotePageGenerator
                 var formattedQuote = QuoteFormatter.FormatDisplay(quote);
                 // wrap that string in an html list item and append it
                 // use WebUtility.HtmlEncode to escape characters, to quotes with HTML-relevant characters wont break the page or inject HTML
-                stringBuilder.Append($"<li>{System.Net.WebUtility.HtmlEncode(formattedQuote)}</li>\n");
+                stringBuilder.Append($"<li>{WebUtility.HtmlEncode(formattedQuote)}</li>\n");
             }
 
             // append some basic html to close list, body, and the entire html doc
             stringBuilder.Append("</ul>\n</body>\n</html>\n");
+            // return our mutable stringBuilder object after copying it into an immutable string objects
+            return stringBuilder.ToString();
+        }
+    }
 
-            // build the full path to the output folder; i.e. output directory + index.html
+    public class GeneratorAllQuotes
+    {
+        public void GenerateAllQuotes(List<Quote> quotes, string outputDirectory)
+        {
+            var pageBuilder = new PageBuilder();
+            // our html value, where we pass in the title, the heading, and the quotes list
+            string allQuotesHtml = pageBuilder.BuildPage("All Quotes", "All Quotes", quotes);
+            // path to our index page, i.e. page with all our quotes
             string indexPagePath = Path.Combine(outputDirectory, "index.html");
-            // stringBuilder.ToString() copies the mutable buffer we've just made (i.e. our stringBuilder object) into a new immutable string
-            // after that we write that String to the path we've just created
-            File.WriteAllText(indexPagePath, stringBuilder.ToString());
+            // write all text to the path we've just built
+            File.WriteAllText(indexPagePath, allQuotesHtml);
         }
     }
 }
