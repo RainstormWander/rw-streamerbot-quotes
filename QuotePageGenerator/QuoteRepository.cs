@@ -7,12 +7,12 @@ namespace QuotePageGenerator
     public class QuoteRepository
     {
         // - - - Global Variables - - - //
-        const string pathToQuotesDocumentGlobal = @"C:\Users\RainstormWander\source\repos\rw-streamerbot-quotes\quotes-custom.json";
+        const string PathToQuotesDocumentGlobal = @"C:\Users\RainstormWander\source\repos\rw-streamerbot-quotes\quotes-custom.json";
 
         // - - - Methods - - - //
 
         // Purpose: retrieve custom-quotes.json content and deserialize into list of Quote objects
-        public List<Quote> ReturnListOfQuoteObjects(string quotesDocumentTextContent)
+        public List<Quote> ReturnListOfQuoteObjects()
         {
             string quotesDocumentTextContent = File.ReadAllText(pathToQuotesDocumentGlobal);
             List<Quote> quotesDocumentAsListOfQuoteObjects = JsonConvert.DeserializeObject<List<Quote>>(quotesDocumentTextContent);
