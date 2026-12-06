@@ -11,7 +11,7 @@ namespace QuotePageGenerator
             var quoteRepository = new QuoteRepository();
             var listOfQuoteObjects = quoteRepository.ReturnListOfQuoteObjects();
             
-            string outputDirectory = @"C:\Users\RainstormWander\source\repos\rw-streamerbot-quotes\page-index";
+            string outputDirectory = @"C:\Users\RainstormWander\source\repos\rw-streamerbot-quotes\moose-chronicles";
             Directory.CreateDirectory(outputDirectory);   
             
             new GeneratorAllQuotes().GenerateAllQuotes(listOfQuoteObjects, outputDirectory);
