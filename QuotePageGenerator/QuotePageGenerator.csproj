@@ -9,6 +9,9 @@
 
   <ItemGroup>
     <PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+    <EmbeddedResource Include="C:\Users\RainstormWander\source\repos\rw-streamerbot-quotes\moose-chronicles\index.html" />
+    <EmbeddedResource Include="C:\Users\RainstormWander\source\repos\rw-streamerbot-quotes\moose-chronicles\assets\css\index.css"/>
+    <EmbeddedResource Include="C:\Users\RainstormWander\source\repos\rw-streamerbot-quotes\moose-chronicles\assets\js\index.js"/>
   </ItemGroup>
 
 </Project>
