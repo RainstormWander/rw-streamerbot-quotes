@@ -12,18 +12,22 @@ namespace QuotePageGenerator
             string template = File.ReadAllText(templatePath);
 
             var quoteData = new List<object>();
+
+            // debug
+            Console.WriteLine("Looping each quote in quote list...");
+
             foreach (var quote in quotes)
             {
                 quoteData.Add(new
-                {
-                    quote.QuoteId,
-                    quote.QuoteeUsername,
-                    Display = QuoteFormatter.FormatDisplay(quote)
-                });
+                { Display = QuoteFormatter.FormatDisplay(quote) });
+                // debug
+                Console.WriteLine("Quote added...");
             }
 
             string json = JsonConvert.SerializeObject(quoteData);
 
+            // debug
+            Console.WriteLine("Returning serialized json string...");
             return template.Replace("__QUOTES_DATA_PLACEHOLDER__", json);
         }
     }
