@@ -13,10 +13,12 @@ namespace QuotePageGenerator
             var listOfQuoteObjects = quoteRepository.ReturnListOfQuoteObjects();
                         
             string outputDirectory = @"C:\Users\RainstormWander\source\repos\rw-streamerbot-quotes\moose-chronicles";
-            Directory.CreateDirectory(outputDirectory);   
-            
-            pageBuilder.BuildPage(listOfQuoteObjects);
-            
+            Directory.CreateDirectory(outputDirectory);
+
+            string buildPageString = pageBuilder.BuildPage(listOfQuoteObjects);
+            string indexPath = Path.Combine(outputDirectory, "index.html");
+            File.WriteAllText(indexPath, buildPageString);
+           
             Console.WriteLine($"Generated index page for {listOfQuoteObjects.Count} quotes in {outputDirectory}");
         }
     }
