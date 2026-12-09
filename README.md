@@ -28,3 +28,7 @@ const string pathToQuotesDocumentGlobal = @"C:\Users\RainstormWander\source\repo
   - Add Twitch Broadcaster Information
   - Twitch > User > Get User Information for Target (user login: %broadcastUserName%)
   - Execute Code (quote-management.cs)
+
+## Quote Collection
+
+If you're looking for our community quote collection: https://rainstormwander.github.io/rw-streamerbot-quotes/
