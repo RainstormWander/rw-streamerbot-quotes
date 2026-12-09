@@ -1,0 +1,56 @@
+/* - - - Fonts - - - */
+
+@import url('https://fonts.googleapis.com/css2?family=Zalando+Sans+SemiExpanded:ital,wght@0,200..900;1,200..900&display=swap');
+
+/* - - - Universal Reset - - - */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* - - - Variables - - - */
+
+:root {
+
+    --body-background-color: #dff5ec;
+    --body-font-family: "Zalando Sans SemiExpanded", sans-serif;
+    --body-font-size: .9rem;
+}
+
+/* - - - Header - - -  */
+
+/* - - - Body - - - */
+
+body {
+    background: var(--body-background-color);
+    font-size: var(--body-font-size);
+    font-family: var(--body-font-family);
+}
+
+body h2 {
+    margin-bottom: .5rem;
+    letter-spacing: .5px;
+}
+
+.h2-underline {
+    text-decoration: underline;
+    margin-top: 1rem;
+    margin-bottom: .5rem;
+}
+
+#container-quotes {
+    margin-left: 2rem;
+    margin-top: 1rem;
+}
+
+li {
+    margin: .5rem;
+}
+
+.search-area {
+    margin: .25rem;
+}
+
+/* - - - Footer - - -  */
