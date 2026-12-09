@@ -7,21 +7,17 @@
 
 Adding quotes is locked to moderators; anyone can use the other two commands.
 
-## Known Limitations
-
-You'll need to create your quotes file manually before you start using the quote system; the script will not create the file for you and will crash if the file doesn't exist. 
-
-## To-Do
-
-- [ ] Add a check to create that quotes document for the user if the file doesn't exist yet.
+If you only want the Streamer.bot quote system, you only need the *quote-management.cs* file. The rest of the repository is a separate project (C#, HTML, CSS, JS) that generates a website for the quote collection.
 
 ## Usage
 
-Create your *quotes-custom.json* file (or whatever you'd like to title it).
-- Required file type extension: .json.
-- Required text content when you first create the file (just a set of square brackets): `[]`
+You'll need to create your quotes file manually before you start using the quote system; the script will not create the file for you and will crash if the file doesn't exist. 
 
-Replace this value in *quote-management.cs* with the path to your own file.
+1. Create your *quotes-custom.json* file (or whatever you'd like to title it).
+- To create a .json file, enable file name extensions in File Explorer (View → Show → File name extensions), then create a Notepad file and change the extension from .txt to .json.
+- When you first create your .json file, it must contain an empty array (i.e. just a set of square brackets): []
+2. Paste the contents of *quote-management.cs* into the 'Execute Code' sub-action.
+3. Replace this value in *quote-management.cs* with the path to your own file.
 ```csharp
 const string pathToQuotesDocumentGlobal = @"C:\Users\RainstormWander\source\repos\rw-streamerbot-quotes\quotes-custom.json";
 ```
