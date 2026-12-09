@@ -16,7 +16,10 @@ namespace QuotePageGenerator
             foreach (var quote in quotes)
             {
                 quoteData.Add(new
-                { Display = QuoteFormatter.FormatDisplay(quote) });
+                {
+                    Display = QuoteFormatter.FormatDisplay(quote),
+                    quote.QuoteeUsername
+                });
             }
 
             string json = JsonConvert.SerializeObject(quoteData);
