@@ -10,6 +10,13 @@ const resetButtonElement = document.getElementById("resetButton");
 searchButtonElement.addEventListener("click", SearchButtonPressed);
 resetButtonElement.addEventListener("click", ResetButtonPressed);
 
+searchInputElement.addEventListener("keypress", function (event) {
+  if (event.key === "Enter") {
+    event.preventDefault();
+    searchButtonElement?.click();
+  }
+});
+
 // - - - Top Level - - - //
 
 /* - replacing with just RenderSearchResults() since that now provides this functionality; keeping for reference for now
