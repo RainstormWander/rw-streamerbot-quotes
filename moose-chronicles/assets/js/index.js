@@ -47,7 +47,7 @@ function SearchButtonPressed() {
   const userQuotesList = [];
 
   for (const quote of window.QUOTES) {
-    if (quote.QuoteeUsername.toLowerCase() === userSearchInput) {
+    if (quote.QuoteeUsername.toLowerCase().includes(userSearchInput)) {
       userQuotesList.push(quote);
     }
   }
